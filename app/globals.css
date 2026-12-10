@@ -1,0 +1,371 @@
+/* BanDori Fan Stage テーマ
+   Roselia を参考にした深い青〜紫（キャラクター画像・公式素材は使わない） */
+:root {
+  --bg: #1b1b3a;
+  --bg-deep: #14142c;
+  --main: #3b2e7a;
+  --accent: #5b4cad;
+  --lavender: #b8a9e8;
+  --gold: #e8c86a;
+  --text: #ffffff;
+  --text-sub: #e8e8f0;
+  --card: #23234a;
+  --border: #45457a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg-deep), var(--bg) 240px);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--lavender);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(20, 20, 44, 0.9);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo-star {
+  color: var(--gold);
+  margin-right: 0.35rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-button {
+  background: none;
+  border: none;
+  color: var(--lavender);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang-switcher button {
+  background: transparent;
+  color: var(--text-sub);
+  border: none;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.lang-switcher button.active {
+  background: var(--accent);
+  color: var(--text);
+}
+
+/* ---------- レイアウト ---------- */
+.container {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  flex: 1;
+}
+
+.page-title {
+  font-size: 1.4rem;
+  margin: 0 0 0.25rem;
+}
+
+.page-subtitle {
+  color: var(--lavender);
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- フォーム ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.form input,
+.form textarea,
+.form select {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+}
+
+.form select:focus,
+.form textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.button {
+  background: var(--accent);
+  color: var(--text);
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.button:hover {
+  background: var(--main);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-error {
+  color: #ff9d9d;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.form-note {
+  color: var(--lavender);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ---------- 投稿カード ---------- */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.post-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+
+.post-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.post-author {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.post-username {
+  color: var(--lavender);
+  font-weight: 400;
+  font-size: 0.85rem;
+  margin-left: 0.4rem;
+}
+
+.post-category {
+  background: var(--main);
+  color: var(--text-sub);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.post-body {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin: 0.7rem 0 0;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 0.7rem;
+}
+
+.post-card-footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+}
+
+.post-likes {
+  color: var(--lavender);
+}
+
+.post-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.like-button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--lavender);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.7rem;
+  cursor: pointer;
+}
+
+.like-button:hover {
+  border-color: var(--lavender);
+}
+
+.like-button.liked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--gold);
+}
+
+.like-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.delete-button {
+  background: none;
+  border: none;
+  color: var(--text-sub);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  color: #ff9d9d;
+}
+
+/* ---------- 投稿フォーム ---------- */
+.post-form {
+  margin-bottom: 1.5rem;
+}
+
+.post-form-title {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.empty-note {
+  color: var(--text-sub);
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* ---------- プロフィール ---------- */
+.profile-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.profile-display-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.profile-username {
+  color: var(--lavender);
+  margin: 0.2rem 0 0.8rem;
+}
+
+.profile-bio {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.profile-meta {
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.footer-title {
+  color: var(--lavender);
+  font-weight: 600;
+}
