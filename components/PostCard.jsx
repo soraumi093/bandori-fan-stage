@@ -15,6 +15,8 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
   const [likeCount, setLikeCount] = useState(post.likes?.[0]?.count ?? 0);
   const [likeBusy, setLikeBusy] = useState(false);
   const [deleteBusy, setDeleteBusy] = useState(false);
+  const [reportBusy, setReportBusy] = useState(false);
+  const [reported, setReported] = useState(false);
   const isOwnPost = currentUserId && post.author_id === currentUserId;
 
   useEffect(() => {
@@ -79,6 +81,32 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
     if (!error && onDeleted) onDeleted(post.id);
   };
 
+  // 他人の投稿を通報する。理由は任意。同じ投稿への重複通報は
+  // reports の一意制約 (post_id, reporter_id) で弾かれる。
+  const handleReport = async () => {
+    if (!currentUserId || isOwnPost || reportBusy || reported) return;
+    const reason = window.prompt(t.reportReasonPrompt, "");
+    if (reason === null) return; // キャンセル
+    setReportBusy(true);
+    const supabase = createClient();
+    const { error } = await supabase.from("reports").insert({
+      post_id: post.id,
+      reporter_id: currentUserId,
+      reason: reason.trim().slice(0, 500),
+    });
+    setReportBusy(false);
+    if (!error) {
+      setReported(true);
+      window.alert(t.reportSent);
+    } else if (error.code === "23505") {
+      setReported(true);
+      window.alert(t.reportAlready);
+    } else {
+      console.error("report failed:", error.message);
+      window.alert(t.reportFailed);
+    }
+  };
+
   return (
     <article className="post-card">
       <header className="post-card-header">
@@ -126,6 +154,15 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
               className="delete-button"
             >
               {t.deletePost}
+            </button>
+          ) : currentUserId ? (
+            <button
+              type="button"
+              onClick={handleReport}
+              disabled={reportBusy || reported}
+              className="delete-button"
+            >
+              {t.reportPost}
             </button>
           ) : null}
         </span>
