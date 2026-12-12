@@ -37,6 +37,23 @@ create table if not exists public.likes (
   primary key (post_id, user_id)
 );
 
+-- 通報（運営最低限）。同じ人が同じ投稿を重複通報できないよう一意制約。
+-- 管理者の確認は当面 Supabase Dashboard の Table Editor で行う
+-- （status を resolved / dismissed に変える）。管理画面はベータ後に検討。
+create table if not exists public.reports (
+  id uuid primary key default gen_random_uuid(),
+  post_id uuid not null references public.posts (id) on delete cascade,
+  reporter_id uuid not null references public.profiles (id) on delete cascade,
+  reason text not null default '',
+  status text not null default 'open'
+    check (status in ('open', 'resolved', 'dismissed')),
+  created_at timestamptz not null default now(),
+  unique (post_id, reporter_id)
+);
+
+create index if not exists reports_status_created_at_idx
+  on public.reports (status, created_at desc);
+
 -- ---------- updated_at 自動更新 ----------
 
 create or replace function public.set_updated_at()
@@ -89,12 +106,15 @@ create trigger on_auth_user_created
 grant usage on schema public to anon, authenticated;
 grant select on public.profiles, public.posts, public.likes to anon;
 grant select, insert, update, delete on public.profiles, public.posts, public.likes to authenticated;
+-- 通報は「送る」と「自分の通報を見る」だけ。更新・削除は管理者（Dashboard）のみ。
+grant select, insert on public.reports to authenticated;
 
 -- ---------- RLS 有効化 ----------
 
 alter table public.profiles enable row level security;
 alter table public.posts enable row level security;
 alter table public.likes enable row level security;
+alter table public.reports enable row level security;
 
 -- ---------- ポリシー: profiles（全員閲覧可・本人のみ作成/更新/削除） ----------
 
@@ -158,6 +178,18 @@ drop policy if exists "users can delete their own likes" on public.likes;
 create policy "users can delete their own likes"
   on public.likes for delete
   using (auth.uid() = user_id);
+
+-- ---------- ポリシー: reports（本人のみ通報・自分の通報だけ閲覧可） ----------
+
+drop policy if exists "users can insert their own reports" on public.reports;
+create policy "users can insert their own reports"
+  on public.reports for insert
+  with check (auth.uid() = reporter_id);
+
+drop policy if exists "users can view their own reports" on public.reports;
+create policy "users can view their own reports"
+  on public.reports for select
+  using (auth.uid() = reporter_id);
 
 -- ---------- Storage: 投稿画像バケット post-images ----------
 
