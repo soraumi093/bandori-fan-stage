@@ -39,6 +39,7 @@ export default function Header() {
 
       <nav className="site-nav">
         <Link href="/">{t.timeline}</Link>
+        <Link href="/search">{t.search}</Link>
         {user ? (
           <>
             <Link href="/profile">{t.profile}</Link>
