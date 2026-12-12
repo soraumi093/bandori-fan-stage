@@ -356,6 +356,16 @@ a:hover {
   margin-top: 0.9rem;
 }
 
+/* ---------- 検索 ---------- */
+.search-form {
+  margin-bottom: 1.5rem;
+}
+
+.search-section-title {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
 /* ---------- フッター ---------- */
 .site-footer {
   border-top: 1px solid var(--border);
