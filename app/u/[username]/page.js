@@ -34,7 +34,7 @@ export default function PublicProfilePage() {
       const { data: postData } = await supabase
         .from("posts")
         .select(
-          "id, category, body, image_url, created_at, profiles(username, display_name), likes(count)"
+          "id, category, body, image_url, created_at, profiles!posts_author_id_fkey(username, display_name), likes(count)"
         )
         .eq("author_id", profileData.id)
         .order("created_at", { ascending: false })
