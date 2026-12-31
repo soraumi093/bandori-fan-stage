@@ -19,7 +19,7 @@ export default function TimelinePage() {
     return supabase
       .from("posts")
       .select(
-        "id, author_id, category, body, image_url, created_at, profiles(username, display_name), likes(count)"
+        "id, author_id, category, body, image_url, created_at, profiles!posts_author_id_fkey(username, display_name), likes(count)"
       )
       .order("created_at", { ascending: false })
       .limit(50)
