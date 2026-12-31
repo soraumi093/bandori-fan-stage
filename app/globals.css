@@ -391,3 +391,46 @@ a:hover {
   flex-direction: column;
   gap: 0.5rem;
 }
+
+/* ---------- フォロー・返信 ---------- */
+.follow-button {
+  margin-top: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--accent, #6c4fd8);
+  color: #fff;
+  cursor: pointer;
+}
+
+.replies {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.reply-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reply-form input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+}
+
+.reply-form button {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--accent, #6c4fd8);
+  color: #fff;
+  cursor: pointer;
+}
