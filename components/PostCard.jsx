@@ -17,6 +17,10 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [reportBusy, setReportBusy] = useState(false);
   const [reported, setReported] = useState(false);
+  const [showReplies, setShowReplies] = useState(false);
+  const [replies, setReplies] = useState(null);
+  const [replyBody, setReplyBody] = useState("");
+  const [replyBusy, setReplyBusy] = useState(false);
   const isOwnPost = currentUserId && post.author_id === currentUserId;
 
   useEffect(() => {
@@ -107,6 +111,39 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
     }
   };
 
+  const loadReplies = async () => {
+    const supabase = createClient();
+    const { data } = await supabase
+      .from("comments")
+      .select("id, body, created_at, author_id, profiles!comments_author_id_fkey(username, display_name)")
+      .eq("post_id", post.id)
+      .order("created_at", { ascending: true })
+      .limit(100);
+    setReplies(data ?? []);
+  };
+
+  const toggleReplies = async () => {
+    const next = !showReplies;
+    setShowReplies(next);
+    if (next && replies === null) await loadReplies();
+  };
+
+  const submitReply = async (event) => {
+    event.preventDefault();
+    const body = replyBody.trim();
+    if (!body || !currentUserId || replyBusy) return;
+    setReplyBusy(true);
+    const supabase = createClient();
+    const { error } = await supabase
+      .from("comments")
+      .insert({ post_id: post.id, author_id: currentUserId, body });
+    setReplyBusy(false);
+    if (!error) {
+      setReplyBody("");
+      await loadReplies();
+    }
+  };
+
   return (
     <article className="post-card">
       <header className="post-card-header">
@@ -146,6 +183,14 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
           >
             ♥ {likeCount}
           </button>
+          <button
+            type="button"
+            onClick={toggleReplies}
+            className="delete-button"
+          >
+            {t.replies}
+            {replies ? ` (${replies.length})` : ""}
+          </button>
           {isOwnPost ? (
             <button
               type="button"
@@ -167,6 +212,48 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
           ) : null}
         </span>
       </footer>
+
+      {showReplies ? (
+        <div className="replies">
+          {replies === null ? (
+            <p className="empty-note">{t.loading}</p>
+          ) : replies.length === 0 ? (
+            <p className="empty-note">{t.noRepliesYet}</p>
+          ) : (
+            replies.map((reply) => (
+              <div key={reply.id} className="reply">
+                {reply.profiles ? (
+                  <Link
+                    href={`/u/${reply.profiles.username}`}
+                    className="post-author"
+                  >
+                    {reply.profiles.display_name || reply.profiles.username}
+                    <span className="post-username">
+                      @{reply.profiles.username}
+                    </span>
+                  </Link>
+                ) : null}
+                <p className="post-body">{reply.body}</p>
+              </div>
+            ))
+          )}
+          {currentUserId ? (
+            <form onSubmit={submitReply} className="reply-form">
+              <input
+                value={replyBody}
+                onChange={(event) => setReplyBody(event.target.value)}
+                placeholder={t.writeReply}
+                maxLength={500}
+              />
+              <button type="submit" disabled={replyBusy}>
+                {t.reply}
+              </button>
+            </form>
+          ) : (
+            <p className="empty-note">{t.loginToReply}</p>
+          )}
+        </div>
+      ) : null}
     </article>
   );
 }
