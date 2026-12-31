@@ -60,7 +60,7 @@ export default function PostForm({ user, onPosted }) {
           image_url: imageUrl,
         })
         .select(
-          "id, author_id, category, body, image_url, created_at, profiles!posts_author_id_fkey(username, display_name), likes(count)"
+          "id, author_id, category, body, image_url, created_at, profiles!posts_author_id_fkey(username, display_name, avatar_url), likes(count)"
         )
         .single();
       if (insertError) throw insertError;
