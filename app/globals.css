@@ -379,3 +379,15 @@ a:hover {
   color: var(--lavender);
   font-weight: 600;
 }
+
+/* ---------- 利用ルール ---------- */
+.rules-card {
+  line-height: 1.7;
+}
+
+.rules-list {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
