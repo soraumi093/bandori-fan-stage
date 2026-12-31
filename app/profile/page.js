@@ -16,6 +16,7 @@ export default function MyProfilePage() {
   const [username, setUsername] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [bio, setBio] = useState("");
+  const [avatarFile, setAvatarFile] = useState(null);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -57,12 +58,28 @@ export default function MyProfilePage() {
       return;
     }
 
+    let avatarUrl = profile.avatar_url;
+    if (avatarFile) {
+      const ext = avatarFile.name.split(".").pop() || "png";
+      const path = `${user.id}/avatar-${Date.now()}.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from("post-images")
+        .upload(path, avatarFile);
+      if (uploadError) {
+        setBusy(false);
+        setError(uploadError.message);
+        return;
+      }
+      avatarUrl = supabase.storage.from("post-images").getPublicUrl(path).data.publicUrl;
+    }
+
     const { error: updateError } = await supabase
       .from("profiles")
       .update({
         username: cleanedUsername,
         display_name: displayName.trim(),
         bio: bio.trim(),
+        avatar_url: avatarUrl,
         language_pref: lang,
       })
       .eq("id", user.id);
@@ -100,6 +117,10 @@ export default function MyProfilePage() {
       </p>
 
       <div className="profile-card">
+        {profile.avatar_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="avatar-large" src={profile.avatar_url} alt="" />
+        ) : null}
         <p className="profile-display-name">
           {profile.display_name || profile.username}
         </p>
@@ -128,6 +149,14 @@ export default function MyProfilePage() {
             type="text"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
+          />
+        </label>
+        <label>
+          {t.avatar}
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
           />
         </label>
         <label>
