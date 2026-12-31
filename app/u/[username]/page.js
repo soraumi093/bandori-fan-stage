@@ -40,7 +40,7 @@ export default function PublicProfilePage() {
       const { data: postData } = await supabase
         .from("posts")
         .select(
-          "id, author_id, category, body, image_url, created_at, profiles!posts_author_id_fkey(username, display_name), likes(count)"
+          "id, author_id, category, body, image_url, created_at, profiles!posts_author_id_fkey(username, display_name, avatar_url), likes(count)"
         )
         .eq("author_id", profileData.id)
         .order("created_at", { ascending: false })
@@ -118,6 +118,10 @@ export default function PublicProfilePage() {
   return (
     <>
       <div className="profile-card">
+        {profile.avatar_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="avatar-large" src={profile.avatar_url} alt="" />
+        ) : null}
         <p className="profile-display-name">
           {profile.display_name || profile.username}
         </p>
