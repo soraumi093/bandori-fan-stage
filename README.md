@@ -53,3 +53,4 @@ npm run dev
 - Next.js (App Router) + React
 - Supabase（認証・PostgreSQL・Storage）: `@supabase/supabase-js` / `@supabase/ssr`
 - ホスティング: Vercel（Hobby）
+
