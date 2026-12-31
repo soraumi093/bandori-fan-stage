@@ -141,6 +141,8 @@ export default function PostCard({ post, currentUserId, onDeleted }) {
     if (!error) {
       setReplyBody("");
       await loadReplies();
+    } else {
+      window.alert(error.message);
     }
   };
 
